@@ -3,6 +3,7 @@ using namespace std;
 
 class BankingService {
 public:
+    virtual ~BankingService() {}
     virtual void process() = 0;   // pure virtual
 };
 

@@ -1,0 +1,12 @@
+# Compiled binaries
+*.exe
+*.out
+*.o
+*.obj
+
+# Debug files
+*.dSYM/
+
+# OS files
+.DS_Store
+Thumbs.db

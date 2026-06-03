@@ -1,12 +1,16 @@
 #include <iostream>
 using namespace std;
 class account{
-    public:
+    private:
         double balance;
+    public:
         account(double b){
             balance=b;
         }
-        account operator+(account a){
+        double getBalance() const {
+            return balance;
+        }
+        account operator+(const account &a){
             return account(balance+a.balance);
         }
         void display(){

@@ -6,6 +6,11 @@ int main() {
     cout << "Enter number of subjects: ";
     cin >> n;
 
+    if(n <= 0 || n > 100) {
+        cout << "Invalid number of subjects. Must be between 1 and 100." << endl;
+        return 1;
+    }
+
     int marks[n], total = 0;
 
     for(i = 0; i < n; i++) {
