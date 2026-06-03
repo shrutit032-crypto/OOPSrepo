@@ -3,6 +3,7 @@ using namespace std;
 
 class Account {
 public:
+    virtual ~Account() {}
     virtual void withdraw() {
         cout << "Base withdraw\n";
     }
