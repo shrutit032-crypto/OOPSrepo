@@ -1,4 +1,5 @@
 #include <iostream>
+#include <stdexcept>
 using namespace std;
 
 class Account {
@@ -11,6 +12,12 @@ private:
 
 public:
     Account(int a, string n, float b) {
+        if(a <= 0)
+            throw invalid_argument("Account number must be positive");
+        if(n.empty())
+            throw invalid_argument("Name cannot be empty");
+        if(b < 0)
+            throw invalid_argument("Balance cannot be negative");
         accNo = a;
         name = n;
         balance = b;
@@ -31,13 +38,18 @@ public:
 int Account::count = 0;
 
 int main() {
-    Account a1(101, "Amit", 5000);
-    Account a2(102, "Neha", 7000);
+    try{
+        Account a1(101, "Amit", 5000);
+        Account a2(102, "Neha", 7000);
 
-    a1.display();
-    a2.display();
+        a1.display();
+        a2.display();
 
-    Account::showCount();
+        Account::showCount();
+    } catch(const exception &e){
+        cerr << "Error: " << e.what() << endl;
+        return 1;
+    }
 
     return 0;
 }
