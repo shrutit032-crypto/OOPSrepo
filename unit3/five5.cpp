@@ -1,24 +1,5 @@
-#include <iostream>
-using namespace std;
-
-class BankingService {
-public:
-    virtual void process() = 0;   // pure virtual
-};
-
-class Deposit : public BankingService {
-public:
-    void process() {
-        cout << "Deposit Service Executed\n";
-    }
-};
-
-class Loan : public BankingService {
-public:
-    void process() {
-        cout << "Loan Service Executed\n";
-    }
-};
+// Demonstrates abstract class and pure virtual functions
+#include "../shared/BankingService.h"
 
 int main() {
     BankingService *b;

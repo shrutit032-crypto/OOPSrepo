@@ -1,43 +1,5 @@
-#include <iostream>
-using namespace std;
-
-class Account {
-protected:
-    int accNo;
-    string name;
-    float balance;
-
-public:
-    void input() {
-        cout << "Enter Account No: ";
-        cin >> accNo;
-        cout << "Enter Name: ";
-        cin >> name;
-        cout << "Enter Balance: ";
-        cin >> balance;
-    }
-
-    void display() {
-        cout << "\nAcc No: " << accNo;
-        cout << "\nName: " << name;
-        cout << "\nBalance: " << balance;
-    }
-};
-
-class Savings : public Account {
-public:
-    void addInterest() {
-        balance += balance * 0.05;
-    }
-};
-
-class Current : public Account {
-public:
-    void checkMinBalance() {
-        if(balance < 1000)
-            cout << "\nWarning: Low Balance!";
-    }
-};
+// Demonstrates single inheritance (Savings and Current accounts)
+#include "../shared/Account.h"
 
 int main() {
     Savings s;
